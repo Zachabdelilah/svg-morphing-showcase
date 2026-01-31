@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Morphing Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>SVG Morphing Showcase</h1>
+            <p>Exploring the hardest CSS animations</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Demo 1: Circle to Square -->
+            <section class="demo-section">
+                <h2>1. Circle to Square Morph</h2>
+                <p>Smooth transition between basic shapes</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="morph-path-1" d="M100,20 A80,80 0 1,1 100,20 Z" fill="#667eea"/>
+                    </svg>
+                    <button class="morph-btn" data-target="1">Toggle Morph</button>
+                </div>
+            </section>
+
+            <!-- Demo 2: Star to Heart -->
+            <section class="demo-section">
+                <h2>2. Star to Heart Morph</h2>
+                <p>Complex path morphing with curves</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="morph-path-2" d="M100,30 L110,70 L150,70 L120,95 L130,135 L100,110 L70,135 L80,95 L50,70 L90,70 Z" fill="#f093fb"/>
+                    </svg>
+                    <button class="morph-btn" data-target="2">Toggle Morph</button>
+                </div>
+            </section>
+
+            <!-- Demo 3: Triangle to Hexagon -->
+            <section class="demo-section">
+                <h2>3. Triangle to Hexagon</h2>
+                <p>Polygon morphing with point multiplication</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="morph-path-3" d="M100,30 L170,85 L170,85 L170,115 L170,115 L100,170 L30,115 L30,115 L30,85 L30,85 Z" fill="#4facfe"/>
+                    </svg>
+                    <button class="morph-btn" data-target="3">Toggle Morph</button>
+                </div>
+            </section>
+
+            <!-- Demo 4: Blob Morph (Organic) -->
+            <section class="demo-section">
+                <h2>4. Organic Blob Morph</h2>
+                <p>Smooth bezier curve transitions</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="morph-path-4" d="M100,20 Q150,50 170,100 Q150,150 100,180 Q50,150 30,100 Q50,50 100,20 Z" fill="#fa709a"/>
+                    </svg>
+                    <button class="morph-btn" data-target="4">Toggle Morph</button>
+                </div>
+            </section>
+
+            <!-- Demo 5: Path Drawing Animation -->
+            <section class="demo-section">
+                <h2>5. SVG Path Drawing</h2>
+                <p>Stroke dasharray animation technique</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="draw-path" 
+                              d="M30,100 L60,50 L90,100 L120,30 L150,100 L180,70" 
+                              fill="none" 
+                              stroke="#667eea" 
+                              stroke-width="4"
+                              stroke-linecap="round"/>
+                    </svg>
+                    <button class="morph-btn" data-target="5">Animate Draw</button>
+                </div>
+            </section>
+
+            <!-- Demo 6: Animated Logo Morph -->
+            <section class="demo-section">
+                <h2>6. Play/Pause Icon Morph</h2>
+                <p>Practical UI icon transformation</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <g class="play-pause-group">
+                            <path class="morph-path-6" 
+                                  d="M60,40 L60,160 L60,160 L150,100 Z" 
+                                  fill="#00f2fe"/>
+                        </g>
+                    </svg>
+                    <button class="morph-btn" data-target="6">Toggle Play/Pause</button>
+                </div>
+            </section>
+
+            <!-- Demo 7: Multi-shape Morph -->
+            <section class="demo-section">
+                <h2>7. Complex Multi-Shape</h2>
+                <p>Morphing through multiple shapes</p>
+                <div class="demo-box">
+                    <svg viewBox="0 0 200 200" class="morph-svg">
+                        <path class="morph-path-7" 
+                              d="M100,20 A80,80 0 1,1 100,20 Z" 
+                              fill="url(#gradient1)"/>

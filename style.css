@@ -1,0 +1,292 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+/* Main Content */
+.main {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    padding: 60px 0;
+    min-height: 100vh;
+}
+
+/* Demo Section */
+.demo-section {
+    margin-bottom: 80px;
+    padding: 40px;
+    background: #f8f9fa;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.demo-section h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.demo-section > p {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+}
+
+.demo-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* SVG Styles */
+.morph-svg {
+    width: 200px;
+    height: 200px;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+}
+
+/* Morph Path Animations */
+.morph-path-1 {
+    transition: d 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-path-1.morphed {
+    d: path("M40,40 L160,40 L160,160 L40,160 Z");
+}
+
+.morph-path-2 {
+    transition: d 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-path-2.morphed {
+    d: path("M100,40 Q140,60 150,100 Q140,140 100,160 Q60,140 50,100 Q60,60 100,40 Z");
+}
+
+.morph-path-3 {
+    transition: d 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-path-3.morphed {
+    d: path("M100,30 L30,85 L30,115 L100,170 L170,115 L170,85 Z");
+}
+
+.morph-path-4 {
+    transition: d 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-path-4.morphed {
+    d: path("M100,30 Q160,60 180,100 Q160,140 120,170 Q80,160 40,130 Q20,90 40,60 Q70,30 100,30 Z");
+}
+
+/* Path Drawing Animation */
+.draw-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+.draw-path.drawing {
+    animation: draw 2s ease-in-out forwards;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Play/Pause Icon */
+.morph-path-6 {
+    transition: d 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-path-6.morphed {
+    d: path("M60,40 L60,160 L90,160 L90,40 Z M110,40 L110,160 L140,160 L140,40 Z");
+}
+
+/* Multi-shape Morph */
+.morph-path-7 {
+    animation: multiMorph 6s ease-in-out infinite;
+}
+
+@keyframes multiMorph {
+    0%, 100% {
+        d: path("M100,20 A80,80 0 1,1 100,20 Z");
+    }
+    25% {
+        d: path("M40,40 L160,40 L160,160 L40,160 Z");
+    }
+    50% {
+        d: path("M100,30 L170,85 L170,115 L100,170 L30,115 L30,85 Z");
+    }
+    75% {
+        d: path("M100,30 L110,70 L150,70 L120,95 L130,135 L100,110 L70,135 L80,95 L50,70 L90,70 Z");
+    }
+}
+
+/* Continuous Morph */
+.continuous-morph {
+    animation: blobMorph 4s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+    0%, 100% {
+        d: path("M100,20 Q150,50 170,100 Q150,150 100,180 Q50,150 30,100 Q50,50 100,20 Z");
+    }
+    33% {
+        d: path("M100,30 Q160,60 180,100 Q160,140 120,170 Q80,160 40,130 Q20,90 40,60 Q70,30 100,30 Z");
+    }
+    66% {
+        d: path("M100,25 Q140,45 165,90 Q155,135 110,165 Q65,150 35,110 Q25,70 50,40 Q75,25 100,25 Z");
+    }
+}
+
+/* Buttons */
+.morph-btn {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.morph-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.morph-btn:active {
+    transform: translateY(0);
+}
+
+.auto-text {
+    color: #666;
+    font-style: italic;
+    margin-top: -1rem;
+}
+
+/* Info Section */
+.info-section {
+    background: white;
+    padding: 80px 0;
+}
+
+.info-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #333;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.info-card p {
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer p {
+    margin: 0.5rem 0;
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .demo-section {
+        padding: 20px;
+    }
+
+    .demo-box {
+        padding: 20px;
+    }
+
+    .morph-svg {
+        width: 150px;
+        height: 150px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Add smooth transitions for all morphs */
+path {
+    transition: d 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
